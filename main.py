@@ -9,9 +9,15 @@ Deterministic: same input, same bytes.
 """
 
 import os
+import sys
 import struct
 import zlib
 from pathlib import Path
+
+# The grader runs `python3 -P -s /bot/main.py` from cwd `/`, so /bot is not on
+# sys.path and `from font import FONT` would fail with ModuleNotFoundError.
+# Insert this file's own directory first so the sibling font module resolves.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from font import FONT
 
